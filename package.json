@@ -1,0 +1,19 @@
+{
+  "name": "@kodozemya/example-ts-utils",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Типізована утилітна бібліотека для роботи з колекціями",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

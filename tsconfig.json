@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    // Сучасний JavaScript на виході — усе, що вміє Node 22 і будь-який браузер.
+    "target": "ES2022",
+    "lib": ["ES2022"],
+
+    // NodeNext, бо збірку запускає Node, а не бандлер. Саме тому в імпортах
+    // стоїть розширення (`./types.js`, а не `./types`): у справжніх ES-модулях
+    // Node не добудовує його сам. Пишемо .js, хоч файл поруч .ts — на етапі
+    // виконання поруч лежатиме вже скомпільований .js.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // ГОЛОВНИЙ РЯДОК ЦЬОГО ФАЙЛА.
+    // strict — це не одна перевірка, а вісім одразу: noImplicitAny,
+    // strictNullChecks, strictFunctionTypes і решта. Без нього TypeScript
+    // мовчки підставляє any там, де не зміг вивести тип, — і перетворюється
+    // на підсвітку синтаксису.
+    "strict": true,
+
+    // Додаткові перевірки понад strict — вони ловлять те, що частіше
+    // за все виявляється справжньою помилкою, а не примхою компілятора.
+    "noUncheckedIndexedAccess": true, // items[0] має тип T | undefined, бо масив може бути порожнім
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    "outDir": "dist",
+    "declaration": true
+  },
+  "include": ["src"]
+}
