@@ -15,7 +15,14 @@ export {
   last,
 } from "./collections.js";
 
-export { clamp, average, getStats, percent, formatPrice } from "./stats.js";
+export {
+  clamp,
+  average,
+  getStats,
+  percent,
+  toNumber,
+  formatPrice,
+} from "./stats.js";
 
 /*
   `export type`, а не просто `export`: типи існують лише під час перевірки

@@ -88,6 +88,38 @@ export function percent(part: number, total: number): number {
 }
 
 /**
+ * Перетворює число або рядок на число.
+ *
+ * Параметр має тип-об'єднання `number | string`, і тіло звужує його
+ * перевіркою `typeof`, а не приведенням `as`. У гілці `typeof value === "number"`
+ * TypeScript знає, що value це число; після неї лишається тільки `string`,
+ * тож `value.replace` компілюється без жодних підказок.
+ *
+ * Рядок може прийти з поля форми: пробіли між розрядами прибираються,
+ * а кома вважається десятковим роздільником, як в українській локалі.
+ *
+ * @returns число або `undefined`, якщо з рядка число не виходить
+ *
+ * @example
+ * toNumber(42);           // 42
+ * toNumber("1 250,5");    // 1250.5
+ * toNumber("десять");     // undefined
+ * toNumber("");           // undefined
+ */
+export function toNumber(value: number | string): number | undefined {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : undefined;
+  }
+
+  // Тут value вже string: Number("") дав би 0, тому порожній рядок окремо.
+  const normalized = value.replace(/\s/g, "").replace(",", ".");
+  if (normalized === "") return undefined;
+
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+/**
  * Валюти, які бібліотека вміє форматувати.
  *
  * Це об'єднання рядкових літералів, а не просто `string`. Різниця в тому,

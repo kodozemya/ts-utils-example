@@ -1,24 +1,24 @@
 {
   "compilerOptions": {
-    // Сучасний JavaScript на виході — усе, що вміє Node 22 і будь-який браузер.
+    // Сучасний JavaScript на виході: усе, що вміє Node 22 і будь-який браузер.
     "target": "ES2022",
     "lib": ["ES2022"],
 
-    // NodeNext, бо збірку запускає Node, а не бандлер. Саме тому в імпортах
-    // стоїть розширення (`./types.js`, а не `./types`): у справжніх ES-модулях
-    // Node не добудовує його сам. Пишемо .js, хоч файл поруч .ts — на етапі
-    // виконання поруч лежатиме вже скомпільований .js.
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    // Як у скелеті ts-utils з уроку про tsconfig: ES-модулі й пошук файлів
+    // за правилами бандлера. Розширення .js в імпортах (`./types.js`)
+    // з bundler можна не писати, але ми лишаємо його: тоді зібраний dist/
+    // запускається й у Node, який сам розширення не добудовує.
+    "module": "ESNext",
+    "moduleResolution": "bundler",
 
     // ГОЛОВНИЙ РЯДОК ЦЬОГО ФАЙЛА.
-    // strict — це не одна перевірка, а вісім одразу: noImplicitAny,
+    // strict це не одна перевірка, а вісім одразу: noImplicitAny,
     // strictNullChecks, strictFunctionTypes і решта. Без нього TypeScript
-    // мовчки підставляє any там, де не зміг вивести тип, — і перетворюється
+    // мовчки підставляє any там, де не зміг вивести тип, і перетворюється
     // на підсвітку синтаксису.
     "strict": true,
 
-    // Додаткові перевірки понад strict — вони ловлять те, що частіше
+    // Додаткові перевірки понад strict. Вони ловлять те, що частіше
     // за все виявляється справжньою помилкою, а не примхою компілятора.
     "noUncheckedIndexedAccess": true, // items[0] має тип T | undefined, бо масив може бути порожнім
     "noImplicitOverride": true,
@@ -30,6 +30,11 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
 
+    // Якщо є хоч одна помилка типів, dist/ не оновлюється взагалі.
+    "noEmitOnError": true,
+    // src/index.ts перетвориться на dist/index.js і dist/index.d.ts:
+    // саме ці шляхи вказані в main і types у package.json.
+    "rootDir": "src",
     "outDir": "dist",
     "declaration": true
   },
